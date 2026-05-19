@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
+
+@layer base {
+  :root {
+    --protech-green-dark:  #1a3d1a;
+    --protech-green:       #2d5c2d;
+    --protech-green-mid:   #3d7a3d;
+    --protech-green-light: #e8f5e8;
+    --protech-gold:        #a07830;
+    --protech-gold-light:  #c4973c;
+    --protech-gold-bg:     #fdf6e8;
+    --sidebar-w:           260px;
+  }
+
+  * { @apply box-border; }
+
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    @apply antialiased bg-[#f4f6f9] text-gray-900;
+  }
+
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb  { background: #ccc; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #aaa; }
+}
+
+@layer utilities {
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .sidebar-w    { width: var(--sidebar-w); }
+  .main-ml      { margin-left: var(--sidebar-w); }
+
+  .glass {
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.85);
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100;
+  }
+
+  .badge-green {
+    @apply inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+  .badge-red {
+    @apply inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-red-600 border border-red-200;
+  }
+  .badge-gold {
+    @apply inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200;
+  }
+}
