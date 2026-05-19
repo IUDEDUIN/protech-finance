@@ -35,6 +35,11 @@ def _load_gyp_from(path: Path) -> pd.DataFrame:
 def get_balance() -> pd.DataFrame:
     global _balance_df
     if _balance_df is None:
+        if not BALANCE_FILE.exists():
+            raise FileNotFoundError(
+                "Archivo Balance de Prueba no encontrado. "
+                "Use el endpoint POST /api/balance/upload para cargarlo."
+            )
         _balance_df = _load_balance_from(BALANCE_FILE)
     return _balance_df
 
@@ -42,6 +47,11 @@ def get_balance() -> pd.DataFrame:
 def get_gyp() -> pd.DataFrame:
     global _gyp_df
     if _gyp_df is None:
+        if not GYP_FILE.exists():
+            raise FileNotFoundError(
+                "Archivo Estado G&P no encontrado. "
+                "Use el endpoint POST /api/gyp/upload para cargarlo."
+            )
         _gyp_df = _load_gyp_from(GYP_FILE)
     return _gyp_df
 

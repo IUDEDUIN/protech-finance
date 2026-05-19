@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: protech-finance-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: FRONTEND_URL
+        value: https://protech-finance.vercel.app   # actualizar con tu URL de Vercel
+    healthCheckPath: /api/health

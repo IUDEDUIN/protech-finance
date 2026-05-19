@@ -8,7 +8,7 @@ import type {
   AccountNode,
 } from '../types/financial'
 
-const BASE = '/api'
+const BASE = (import.meta.env.VITE_API_BASE_URL ?? '') + '/api'
 
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`${BASE}${path}`)
@@ -42,19 +42,14 @@ export const api = {
   },
 }
 
-export function copFormat(value: number, compact = false): string {
-  if (compact) {
-    const abs = Math.abs(value)
-    const sign = value < 0 ? '-' : ''
-    if (abs >= 1_000_000_000) return `${sign}$${(abs / 1_000_000_000).toFixed(2)}B`
-    if (abs >= 1_000_000) return `${sign}$${(abs / 1_000_000).toFixed(1)}M`
-    if (abs >= 1_000) return `${sign}$${(abs / 1_000).toFixed(0)}K`
-    return `${sign}$${abs.toFixed(0)}`
-  }
-  return new Intl.NumberFormat('es-CO', {
-    style: 'currency',
-    currency: 'COP',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value)
+const COP = new Intl.NumberFormat('es-CO', {
+  style: 'currency',
+  currency: 'COP',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+})
+
+export function copFormat(value: number, _compact = false): string {
+  return COP.format(value)
 }
+

@@ -14,6 +14,7 @@ node_modules/
 frontend/dist/
 frontend/.vite/
 *.local
+frontend/.env.production   # contiene URL del backend — se configura en Vercel dashboard
 
 # OS
 .DS_Store
